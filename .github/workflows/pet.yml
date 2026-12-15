@@ -1,0 +1,19 @@
+name: My YourTomo cat
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"   # atualiza a cada 6h
+  workflow_dispatch:          # permite rodar manualmente
+
+permissions:
+  contents: write
+
+jobs:
+  pet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: prsdx/github-pet@v1
+        with:
+          username: Ruanpabloband
+          timezone-offset-minutes: "-180"   # UTC-3 (Pau dos Ferros / Fortaleza)
